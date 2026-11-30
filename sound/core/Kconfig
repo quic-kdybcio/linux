@@ -263,8 +263,12 @@ config SND_DMA_SGBUF
 	depends on X86
 
 config SND_CTL_LED
-	tristate
-	select NEW_LEDS if SND_CTL_LED
-	select LEDS_TRIGGERS if SND_CTL_LED
+	tristate "Control LED support"
+	select NEW_LEDS
+	select LEDS_TRIGGERS
+	help
+	  Say Y or M here to expose the mute and mic-mute state of sound
+	  controls as LED triggers ("audio-mute" and "audio-micmute"), so
+	  that LEDs on the keyboard or the device can follow them.
 
 source "sound/core/seq/Kconfig"
