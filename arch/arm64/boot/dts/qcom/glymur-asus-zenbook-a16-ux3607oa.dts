@@ -120,6 +120,7 @@
 			function = LED_FUNCTION_MICMUTE;
 			color = <LED_COLOR_ID_ORANGE>;
 			gpios = <&tlmm 98 GPIO_ACTIVE_LOW>;
+			linux,default-trigger = "audio-micmute";
 			default-state = "off";
 			panic-indicator;
 		};
